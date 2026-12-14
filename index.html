@@ -527,8 +527,8 @@ const CONFIG = {
   siteUrl: "https://donkar1.github.io/mft12/",       // where the site lives, e.g. "https://yourname.github.io/mft-12-years/" (empty = this page's own address)
   whatsapp: "",      // optional WhatsApp number with country code, digits only, e.g. "919876543210": blessings go straight to it
   firebase: {       // free shared database for the GitHub site (see README): paste the two values from your Firebase project
-    projectId: "",
-    apiKey: ""
+    projectId: "mft12-9d560",
+    apiKey: ""       // optional
   },
   photos: {          // photo files in the photos folder, e.g. "photos/gurudev.jpg"
     gurudev: "",
@@ -923,9 +923,9 @@ setInterval(tick, 60000);
 
 /* where blessings and diyas are kept:
    claude.ai -> its shared database; GitHub with CONFIG.firebase -> Firebase (shared); otherwise -> this device only */
-const FB = !LIVE && CONFIG.firebase && CONFIG.firebase.projectId && CONFIG.firebase.apiKey ? CONFIG.firebase : null;
+const FB = !LIVE && CONFIG.firebase && CONFIG.firebase.projectId ? CONFIG.firebase : null;
 const FBURL = FB ? "https://firestore.googleapis.com/v1/projects/" + encodeURIComponent(FB.projectId) + "/databases/(default)/documents" : "";
-const fbq = (path, body) => fetch(FBURL + path + "?key=" + encodeURIComponent(FB.apiKey), body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {})
+const fbq = (path, body) => fetch(FBURL + path + (FB.apiKey ? "?key=" + encodeURIComponent(FB.apiKey) : ""), body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {})
   .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
 const fbAddWish = it => fbq("/wishes", { fields: { name: { stringValue: it.name }, city: { stringValue: it.city }, msg: { stringValue: it.msg }, come: { booleanValue: it.come }, t: { integerValue: String(it.t) } } });
 const fbLoadWishes = () => fbq(":runQuery", { structuredQuery: { from: [{ collectionId: "wishes" }], orderBy: [{ field: { fieldPath: "t" }, direction: "DESCENDING" }], limit: 300 } })
