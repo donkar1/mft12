@@ -16,8 +16,8 @@ Open `index.html` and find `const CONFIG` near the top of the script:
 
 | Setting | What it does |
 | --- | --- |
-| `date` | Celebration date and time, e.g. `"2027-01-15T10:00"`: shows the date and a live countdown |
-| `venue` | Venue name |
+| `date` | Celebration day, e.g. `"2026-12-14"`: shows the date, a countdown before it, and a gold ribbon with fireworks on the day |
+| `wedding` | Wedding day, e.g. `"2014-12-14"` |
 | `siteUrl` | The site's public address, used by the WhatsApp and Copy link buttons |
 | `whatsapp` | Optional WhatsApp number with country code (digits only): blessings are sent straight to it |
 | `photos` | Photos of Gurudev, Guruma and the memories gallery, from the `photos` folder |

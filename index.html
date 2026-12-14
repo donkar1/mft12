@@ -237,6 +237,10 @@ html:not([lang=en]) p{line-height:1.75}
 .stars .tw{animation:tw 2.8s ease-in-out infinite alternate}
 @media(prefers-reduced-motion:reduce){.lanterns,.fw{display:none}.shine,.halo g,.stars .tw{animation:none}}
 
+/* today ribbon */
+.ribbon{display:inline-block;position:relative;margin:0 0 18px;padding:9px 26px;font:600 16px/1.35 Mukta,"Noto Sans Oriya",sans-serif;color:var(--dark);background:linear-gradient(90deg,#f6b52a,#ffe08a 50%,#f6b52a);clip-path:polygon(0 0,100% 0,calc(100% - 14px) 50%,100% 100%,0 100%,14px 50%);box-shadow:0 0 30px rgba(246,181,42,.45);max-width:100%}
+.hero .fw{z-index:0}
+
 /* blessings */
 .bless .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(28px,4vw,64px);align-items:start}
 @media(max-width:900px){.bless .wrap{grid-template-columns:minmax(0,1fr)}}
@@ -300,10 +304,12 @@ footer ul a{color:var(--soft);text-decoration:none}
 <main id="top">
 <section class="hero band">
   <svg class="stars" id="stars" aria-hidden="true"></svg>
+  <canvas class="fw" id="fw0" aria-hidden="true"></canvas>
   <div class="lanterns" id="lan1" aria-hidden="true"></div>
   <svg class="toran" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true" id="toran"></svg>
   <div class="wrap">
     <div>
+      <p class="ribbon" id="ribbon" hidden></p>
       <div class="kicker"><b data-i="kick">॥ श्री गुरवे नमः ॥</b></div>
       <p class="pre" data-i="pre">शुभ १२वीं विवाह वर्षगाँठ · 2014 – 2026</p>
       <h1 class="shine" data-i="h1">Happy 12th Wedding Anniversary, Gurudev and Guruma</h1>
@@ -313,8 +319,8 @@ footer ul a{color:var(--soft);text-decoration:none}
         <a class="btn line" href="#journey" data-i="btn2">Walk the twelve years</a>
       </div>
       <div class="when" id="when">
-        <div><small data-i="w1">Celebration date</small><strong id="w-date" data-i="tba">To be announced</strong></div>
-        <div><small data-i="w2">Venue</small><strong id="w-venue" data-i="tba">To be announced</strong></div>
+        <div><small data-i="w1">Celebration date</small><strong id="w-date">Monday, 14 December 2026</strong></div>
+        <div><small data-i="w2">Wedding day</small><strong id="w-wed">14 December 2014</strong></div>
         <div><small id="w-cl" data-i="w3">Wedding anniversary</small><strong id="w-count" data-i="w3v">12th · 2014 – 2026</strong></div>
       </div>
     </div>
@@ -515,8 +521,8 @@ footer ul a{color:var(--soft);text-decoration:none}
 {
 /* ===== Edit these details ===== */
 const CONFIG = {
-  date: "",          // e.g. "2027-01-15T10:00" — fills the date and starts a countdown
-  venue: "",         // e.g. "Community Hall, City"
+  date: "2026-12-14", // celebration day (year-month-day): the 12th wedding anniversary
+  wedding: "2014-12-14", // wedding day
   founded: 2014,
   siteUrl: "https://donkar1.github.io/mft12/",       // where the site lives, e.g. "https://yourname.github.io/mft-12-years/" (empty = this page's own address)
   whatsapp: "",      // optional WhatsApp number with country code, digits only, e.g. "919876543210": blessings go straight to it
@@ -679,7 +685,7 @@ const Fireworks = cv => {
     stop() { clearInterval(auto); auto = 0; }
   };
 };
-const fw1 = Fireworks(document.getElementById("fw1")), fw2 = Fireworks(document.getElementById("fw2"));
+const fw0 = Fireworks(document.getElementById("fw0")), fw1 = Fireworks(document.getElementById("fw1")), fw2 = Fireworks(document.getElementById("fw2"));
 const finIO = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? fw1.start() : fw1.stop()), { threshold: .25 });
 finIO.observe(document.querySelector(".finale"));
 
@@ -699,7 +705,7 @@ hi: {
   h1:"गुरुदेव और गुरुमाँ को विवाह की १२वीं वर्षगाँठ की हार्दिक बधाई",
   lead:"हाथ जोड़कर और भरे हृदय से, पूरा MFT Astrology परिवार हमारे प्रिय गुरुदेव और गुरुमाँ की १२वीं विवाह वर्षगाँठ और MFT Astrology के बारह वर्ष पूरे होने का उत्सव मना रहा है। राशिचक्र का एक पूरा चक्र, उनकी कृपा से।",
   btn1:"अपनी शुभकामना अर्पित करें", btn2:"बारह वर्षों की यात्रा देखें",
-  w1:"उत्सव की तिथि", w2:"स्थान", tba:"शीघ्र घोषित होगा", w3:"विवाह वर्षगाँठ", w3v:"१२वीं · 2014 – 2026",
+  w1:"उत्सव की तिथि", w2:"विवाह की तिथि", tba:"शीघ्र घोषित होगा", w3:"विवाह वर्षगाँठ", w3v:"१२वीं · 2014 – 2026",
   shltr:"गुरु ही ब्रह्मा हैं, गुरु ही विष्णु हैं, गुरु ही महेश्वर हैं। गुरु ही साक्षात् परब्रह्म हैं। ऐसे श्री गुरु को मेरा नमन।",
   gd:"गुरुदेव", gm:"गुरुमाँ", gdr:"संस्थापक, MFT Astrology", gmr:"सह-संस्थापिका, MFT Astrology",
   g_h2:"दो दीप, एक ज्योति",
@@ -747,7 +753,7 @@ or: {
   h1:"ଗୁରୁଦେବ ଓ ଗୁରୁମାଙ୍କୁ ୧୨ତମ ବିବାହ ବାର୍ଷିକୀର ହାର୍ଦ୍ଦିକ ଶୁଭେଚ୍ଛା",
   lead:"ହାତ ଯୋଡ଼ି ଓ ପୂର୍ଣ୍ଣ ହୃଦୟରେ, ସମଗ୍ର MFT Astrology ପରିବାର ଆମର ପ୍ରିୟ ଗୁରୁଦେବ ଓ ଗୁରୁମାଙ୍କ ୧୨ତମ ବିବାହ ବାର୍ଷିକୀ ଏବଂ MFT Astrologyର ବାର ବର୍ଷ ପୂର୍ତ୍ତି ପାଳନ କରୁଛି। ରାଶିଚକ୍ରର ଗୋଟିଏ ପୂର୍ଣ୍ଣ ପରିକ୍ରମା, ସେମାନଙ୍କ କୃପାରେ।",
   btn1:"ଆପଣଙ୍କ ଶୁଭେଚ୍ଛା ଅର୍ପଣ କରନ୍ତୁ", btn2:"ବାର ବର୍ଷର ଯାତ୍ରା ଦେଖନ୍ତୁ",
-  w1:"ଉତ୍ସବର ତାରିଖ", w2:"ସ୍ଥାନ", tba:"ଶୀଘ୍ର ଘୋଷଣା ହେବ", w3:"ବିବାହ ବାର୍ଷିକୀ", w3v:"୧୨ତମ · ୨୦୧୪ – ୨୦୨୬",
+  w1:"ଉତ୍ସବର ତାରିଖ", w2:"ବିବାହ ତାରିଖ", tba:"ଶୀଘ୍ର ଘୋଷଣା ହେବ", w3:"ବିବାହ ବାର୍ଷିକୀ", w3v:"୧୨ତମ · ୨୦୧୪ – ୨୦୨୬",
   shl:"ଗୁରୁର୍ବ୍ରହ୍ମା ଗୁରୁର୍ବିଷ୍ଣୁଃ ଗୁରୁର୍ଦେବୋ ମହେଶ୍ୱରଃ ।<br>ଗୁରୁଃ ସାକ୍ଷାତ୍ ପରବ୍ରହ୍ମ ତସ୍ମୈ ଶ୍ରୀଗୁରବେ ନମଃ ॥",
   shltr:"ଗୁରୁ ହିଁ ବ୍ରହ୍ମା, ଗୁରୁ ହିଁ ବିଷ୍ଣୁ, ଗୁରୁ ହିଁ ମହେଶ୍ୱର। ଗୁରୁ ହିଁ ସାକ୍ଷାତ୍ ପରବ୍ରହ୍ମ। ସେହି ଶ୍ରୀଗୁରୁଙ୍କୁ ମୋର ପ୍ରଣାମ।",
   gu:"ଗୁ", ma:"ମା",
@@ -869,18 +875,47 @@ $("chips").addEventListener("click", ev => { const b = ev.target.closest("button
 
 const setStatus = k => { statusKey = k; $("status").textContent = k ? S[lang][k] : ""; };
 
-/* date, venue and countdown */
-const eventDate = CONFIG.date ? new Date(CONFIG.date) : null;
-const tick = () => {
-  if (CONFIG.venue) $("w-venue").textContent = CONFIG.venue;
-  if (!eventDate || isNaN(eventDate)) return;
-  $("w-date").textContent = eventDate.toLocaleDateString(S[lang].loc, { weekday:"short", day:"numeric", month:"long", year:"numeric" });
-  const ms = eventDate - new Date();
-  if (ms <= 0) { $("w-cl").textContent = S[lang].cel; $("w-count").textContent = S[lang].today; return; }
-  $("w-cl").textContent = S[lang].countdown;
-  $("w-count").textContent = S[lang].dh(digits(Math.floor(ms / 864e5), lang), digits(Math.floor(ms / 36e5) % 24, lang));
+/* dates: celebration day, wedding day, countdown */
+const MONTHS = {
+  en: ["January","February","March","April","May","June","July","August","September","October","November","December"],
+  hi: ["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"],
+  or: ["ଜାନୁଆରୀ","ଫେବୃଆରୀ","ମାର୍ଚ୍ଚ","ଅପ୍ରେଲ","ମଇ","ଜୁନ","ଜୁଲାଇ","ଅଗଷ୍ଟ","ସେପ୍ଟେମ୍ବର","ଅକ୍ଟୋବର","ନଭେମ୍ବର","ଡିସେମ୍ବର"]
 };
-if (eventDate) setInterval(tick, 60000);
+const DAYS = {
+  en: ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+  hi: ["रविवार","सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार"],
+  or: ["ରବିବାର","ସୋମବାର","ମଙ୍ଗଳବାର","ବୁଧବାର","ଗୁରୁବାର","ଶୁକ୍ରବାର","ଶନିବାର"]
+};
+const ymd = v => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(v || ""); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; };
+const fmt = (d, wd) => `${wd ? DAYS[lang][d.getDay()] + ", " : ""}${digits(d.getDate(), lang)} ${MONTHS[lang][d.getMonth()]} ${digits(d.getFullYear(), lang)}`;
+const eventDate = ymd(CONFIG.date), wedDate = ymd(CONFIG.wedding);
+const DT = {
+  en: { cel:"Celebration day", today:"Today, with joy", left:"Days to go", n:d=>`${d} ${d===1?"day":"days"}`, done:"Celebrated", ago:"12 years of marriage",
+        ribbon:"Today is the day: 14 December, the 12th wedding anniversary of Gurudev and Guruma" },
+  hi: { cel:"उत्सव का दिन", today:"आज, आनंद के साथ", left:"शेष दिन", n:d=>`${d} दिन`, done:"उत्सव मनाया गया", ago:"विवाह के १२ वर्ष",
+        ribbon:"आज का शुभ दिन: १४ दिसंबर, गुरुदेव और गुरुमाँ की १२वीं विवाह वर्षगाँठ" },
+  or: { cel:"ଉତ୍ସବ ଦିନ", today:"ଆଜି, ଆନନ୍ଦର ସହ", left:"ବାକି ଦିନ", n:d=>`${d} ଦିନ`, done:"ଉତ୍ସବ ପାଳିତ", ago:"ବିବାହର ୧୨ ବର୍ଷ",
+        ribbon:"ଆଜି ଶୁଭ ଦିନ: ୧୪ ଡିସେମ୍ବର, ଗୁରୁଦେବ ଓ ଗୁରୁମାଙ୍କ ୧୨ତମ ବିବାହ ବାର୍ଷିକୀ" }
+};
+let todayFired = false;
+const tick = () => {
+  if (wedDate) $("w-wed").textContent = fmt(wedDate, false);
+  if (!eventDate) return;
+  $("w-date").textContent = fmt(eventDate, true);
+  const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const diff = Math.round((eventDate - today) / 864e5), D = DT[lang];
+  const rib = $("ribbon");
+  if (diff === 0) {
+    $("w-cl").textContent = D.cel; $("w-count").textContent = D.today;
+    rib.textContent = D.ribbon; rib.hidden = false;
+    if (!todayFired) { todayFired = true; fw0.start(); }
+  } else if (diff > 0) {
+    $("w-cl").textContent = D.left; $("w-count").textContent = D.n(digits(diff, lang)); rib.hidden = true;
+  } else {
+    $("w-cl").textContent = D.done; $("w-count").textContent = D.ago; rib.hidden = true; fw0.stop();
+  }
+};
+setInterval(tick, 60000);
 
 /* blessing wall */
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
