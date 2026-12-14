@@ -526,6 +526,10 @@ const CONFIG = {
   founded: 2014,
   siteUrl: "https://donkar1.github.io/mft12/",       // where the site lives, e.g. "https://yourname.github.io/mft-12-years/" (empty = this page's own address)
   whatsapp: "",      // optional WhatsApp number with country code, digits only, e.g. "919876543210": blessings go straight to it
+  firebase: {       // free shared database for the GitHub site (see README): paste the two values from your Firebase project
+    projectId: "",
+    apiKey: ""
+  },
   photos: {          // photo files in the photos folder, e.g. "photos/gurudev.jpg"
     gurudev: "",
     guruma: "",
@@ -807,7 +811,7 @@ const S = {
         mEmpty:"Photographs of the wedding and the twelve years will appear here.", mEmptyEd:"Add photographs of the wedding and the twelve years with the button above.",
         dOf:n=>n>108?"diyas lit, beyond 108!":"of 108 diyas lit", dDone:"Your diya is lit", dThanks:"Thank you. Your lamp now shines among the others.", dLocal:"Your diya is lit here; sign in to add it to the shared count.",
         wa:"Happy 12th Wedding Anniversary to Gurudev and Guruma! Join the celebration, light a diya and offer your blessing:", copied:"Link copied", copyfail:"Copy this link: ", sound:"Devotional sound",
-        sendWa:"Send on WhatsApp", staticWall:"Your wish opens in WhatsApp, ready to send to Gurudev and Guruma with love.", dWave:"108 diyas now glow with your prayer.", waOpen:"WhatsApp is opening with your wish. If it did not open, ", waLink:"tap here" },
+        sendWa:"Send on WhatsApp", staticWall:"Your wish opens in WhatsApp, ready to send to Gurudev and Guruma with love.", dWave:"108 diyas now glow with your prayer.", waOpen:"WhatsApp is opening with your wish. If it did not open, ", waLink:"tap here", alsoWa:"Also send it on WhatsApp" },
   hi: { year:"वर्ष", grace:"कृपा के वर्ष", married:"विवाह के वर्ष", num:"१२", ph:"प्रणाम गुरुदेव और गुरुमाँ…",
         countdown:"उलटी गिनती", dh:(d,h)=>`${d} दिन ${h} घंटे`, cel:"उत्सव", today:"आज, आनंद के साथ", loc:"hi-IN",
         empty:"दीवार अपनी पहली शुभकामना की प्रतीक्षा कर रही है। पहला दीप आपका हो सकता है।",
@@ -818,7 +822,7 @@ const S = {
         mEmpty:"विवाह और बारह वर्षों के चित्र यहाँ दिखाई देंगे।", mEmptyEd:"ऊपर के बटन से विवाह और बारह वर्षों के चित्र जोड़ें।",
         dOf:n=>n>108?"दीप जले, १०८ से भी अधिक!":"/ १०८ दीप जले", dDone:"आपका दीप जल गया है", dThanks:"धन्यवाद। आपका दीप अब बाकी दीपों के साथ जगमगा रहा है।", dLocal:"आपका दीप यहाँ जला है; साझा गिनती में जोड़ने के लिए साइन इन करें।",
         wa:"गुरुदेव और गुरुमाँ को १२वीं विवाह वर्षगाँठ की हार्दिक शुभकामनाएँ! उत्सव में शामिल हों, दीप जलाएँ और अपनी शुभकामना अर्पित करें:", copied:"लिंक कॉपी हो गया", copyfail:"यह लिंक कॉपी करें: ", sound:"भक्ति ध्वनि",
-        sendWa:"WhatsApp पर भेजें", staticWall:"आपकी शुभकामना WhatsApp में खुलेगी, गुरुदेव और गुरुमाँ को प्रेम सहित भेजने के लिए तैयार।", dWave:"आपकी प्रार्थना से अब १०८ दीप जगमगा रहे हैं।", waOpen:"आपकी शुभकामना के साथ WhatsApp खुल रहा है। अगर नहीं खुला, तो ", waLink:"यहाँ टैप करें" },
+        sendWa:"WhatsApp पर भेजें", staticWall:"आपकी शुभकामना WhatsApp में खुलेगी, गुरुदेव और गुरुमाँ को प्रेम सहित भेजने के लिए तैयार।", dWave:"आपकी प्रार्थना से अब १०८ दीप जगमगा रहे हैं।", waOpen:"आपकी शुभकामना के साथ WhatsApp खुल रहा है। अगर नहीं खुला, तो ", waLink:"यहाँ टैप करें", alsoWa:"WhatsApp पर भी भेजें" },
   or: { year:"ବର୍ଷ", grace:"କୃପାର ବର୍ଷ", married:"ବିବାହର ବର୍ଷ", num:"୧୨", ph:"ପ୍ରଣାମ ଗୁରୁଦେବ ଓ ଗୁରୁମା…",
         countdown:"ଗଣନା", dh:(d,h)=>`${d} ଦିନ ${h} ଘଣ୍ଟା`, cel:"ଉତ୍ସବ", today:"ଆଜି, ଆନନ୍ଦର ସହ", loc:"or-IN",
         empty:"କାନ୍ଥଟି ପ୍ରଥମ ଶୁଭେଚ୍ଛାକୁ ଅପେକ୍ଷା କରୁଛି। ପ୍ରଥମ ଦୀପଟି ଆପଣଙ୍କର ହୋଇପାରେ।",
@@ -829,7 +833,7 @@ const S = {
         mEmpty:"ବିବାହ ଓ ବାର ବର୍ଷର ଫଟୋ ଏଠାରେ ଦେଖାଯିବ।", mEmptyEd:"ଉପରର ବଟନ୍ ଦ୍ୱାରା ବିବାହ ଓ ବାର ବର୍ଷର ଫଟୋ ଯୋଡ଼ନ୍ତୁ।",
         dOf:n=>n>108?"ଟି ଦୀପ ଜଳିଲା, ୧୦୮ରୁ ଅଧିକ!":"/ ୧୦୮ ଦୀପ ଜଳିଲା", dDone:"ଆପଣଙ୍କ ଦୀପ ଜଳିଲା", dThanks:"ଧନ୍ୟବାଦ। ଆପଣଙ୍କ ଦୀପ ଏବେ ଅନ୍ୟ ଦୀପ ସହ ଜଳୁଛି।", dLocal:"ଆପଣଙ୍କ ଦୀପ ଏଠାରେ ଜଳିଲା; ସମସ୍ତଙ୍କ ଗଣନାରେ ଯୋଡ଼ିବାକୁ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ।",
         wa:"ଗୁରୁଦେବ ଓ ଗୁରୁମାଙ୍କୁ ୧୨ତମ ବିବାହ ବାର୍ଷିକୀର ହାର୍ଦ୍ଦିକ ଶୁଭେଚ୍ଛା! ଉତ୍ସବରେ ଯୋଗ ଦିଅନ୍ତୁ, ଦୀପ ଜାଳନ୍ତୁ ଓ ଶୁଭେଚ୍ଛା ଅର୍ପଣ କରନ୍ତୁ:", copied:"ଲିଙ୍କ କପି ହେଲା", copyfail:"ଏହି ଲିଙ୍କ କପି କରନ୍ତୁ: ", sound:"ଭକ୍ତି ଧ୍ୱନି",
-        sendWa:"WhatsAppରେ ପଠାନ୍ତୁ", staticWall:"ଆପଣଙ୍କ ଶୁଭେଚ୍ଛା WhatsAppରେ ଖୋଲିବ, ଗୁରୁଦେବ ଓ ଗୁରୁମାଙ୍କୁ ସ୍ନେହର ସହ ପଠାଇବାକୁ ପ୍ରସ୍ତୁତ।", dWave:"ଆପଣଙ୍କ ପ୍ରାର୍ଥନାରେ ଏବେ ୧୦୮ ଦୀପ ଜଳୁଛି।", waOpen:"ଆପଣଙ୍କ ଶୁଭେଚ୍ଛା ସହ WhatsApp ଖୋଲୁଛି। ଯଦି ଖୋଲିଲା ନାହିଁ, ", waLink:"ଏଠାରେ ଟ୍ୟାପ୍ କରନ୍ତୁ" }
+        sendWa:"WhatsAppରେ ପଠାନ୍ତୁ", staticWall:"ଆପଣଙ୍କ ଶୁଭେଚ୍ଛା WhatsAppରେ ଖୋଲିବ, ଗୁରୁଦେବ ଓ ଗୁରୁମାଙ୍କୁ ସ୍ନେହର ସହ ପଠାଇବାକୁ ପ୍ରସ୍ତୁତ।", dWave:"ଆପଣଙ୍କ ପ୍ରାର୍ଥନାରେ ଏବେ ୧୦୮ ଦୀପ ଜଳୁଛି।", waOpen:"ଆପଣଙ୍କ ଶୁଭେଚ୍ଛା ସହ WhatsApp ଖୋଲୁଛି। ଯଦି ଖୋଲିଲା ନାହିଁ, ", waLink:"ଏଠାରେ ଟ୍ୟାପ୍ କରନ୍ତୁ", alsoWa:"WhatsAppରେ ମଧ୍ୟ ପଠାନ୍ତୁ" }
 };
 
 const SIGNS = {
@@ -917,6 +921,23 @@ const tick = () => {
 };
 setInterval(tick, 60000);
 
+/* where blessings and diyas are kept:
+   claude.ai -> its shared database; GitHub with CONFIG.firebase -> Firebase (shared); otherwise -> this device only */
+const FB = !LIVE && CONFIG.firebase && CONFIG.firebase.projectId && CONFIG.firebase.apiKey ? CONFIG.firebase : null;
+const FBURL = FB ? "https://firestore.googleapis.com/v1/projects/" + encodeURIComponent(FB.projectId) + "/databases/(default)/documents" : "";
+const fbq = (path, body) => fetch(FBURL + path + "?key=" + encodeURIComponent(FB.apiKey), body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {})
+  .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+const fbAddWish = it => fbq("/wishes", { fields: { name: { stringValue: it.name }, city: { stringValue: it.city }, msg: { stringValue: it.msg }, come: { booleanValue: it.come }, t: { integerValue: String(it.t) } } });
+const fbLoadWishes = () => fbq(":runQuery", { structuredQuery: { from: [{ collectionId: "wishes" }], orderBy: [{ field: { fieldPath: "t" }, direction: "DESCENDING" }], limit: 300 } })
+  .then(rows => rows.filter(r => r.document).map(r => { const f = r.document.fields || {}; return { name: f.name?.stringValue || "", city: f.city?.stringValue || "", msg: f.msg?.stringValue || "", come: !!f.come?.booleanValue, t: +(f.t?.integerValue || 0) }; }));
+const fbCount = col => fbq(":runAggregationQuery", { structuredAggregationQuery: { structuredQuery: { from: [{ collectionId: col }] }, aggregations: [{ alias: "n", count: {} }] } })
+  .then(rows => +(rows[0]?.result?.aggregateFields?.n?.integerValue || 0));
+const fbAddDiya = () => fbq("/diyas", { fields: { t: { integerValue: String(Date.now()) } } });
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
 /* blessing wall */
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const wall = $("wall"), form = $("f"), btn = $("f-btn");
@@ -924,7 +945,7 @@ let db = null, list = [];
 const render = () => {
   $("t-wish").textContent = digits(list.length, lang);
   $("t-come").textContent = digits(list.filter(x => x.come).length, lang);
-  if (!list.length) { wall.innerHTML = `<div class="empty">${LIVE ? S[lang].empty : S[lang].staticWall}</div>`; return; }
+  if (!list.length) { wall.innerHTML = `<div class="empty">${LIVE || FB ? S[lang].empty : S[lang].staticWall}</div>`; return; }
   wall.innerHTML = list.map(x => `<figure class="wish"><p>${esc(x.msg)}</p><small>${esc(x.name)}${x.city ? " · " + esc(x.city) : ""}</small></figure>`).join("");
 };
 form.addEventListener("submit", async e => {
@@ -934,10 +955,18 @@ form.addEventListener("submit", async e => {
   if (!LIVE) {
     const text = `${item.msg}\n— ${item.name}${item.city ? ", " + item.city : ""}`;
     const url = "https://wa.me/" + String(CONFIG.whatsapp || "").replace(/\D/g, "") + "?text=" + encodeURIComponent(text);
+    const waLink = label => { const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = label; return a; };
+    if (FB) {
+      btn.disabled = true; setStatus("saving");
+      try { await fbAddWish(item); list.unshift(item); render(); form.reset(); setStatus("thanks"); $("status").append(" ", waLink(S[lang].alsoWa)); }
+      catch (err) { setStatus("fail"); }
+      btn.disabled = false;
+      return;
+    }
     try { window.open(url, "_blank", "noopener"); } catch (err) {}
-    list.unshift(item); render(); form.reset();
+    list.unshift(item); store.set("mft-wishes", list.slice(0, 100)); render(); form.reset();
     statusKey = ""; const st = $("status"); st.textContent = S[lang].waOpen;
-    const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = S[lang].waLink; st.appendChild(a);
+    st.appendChild(waLink(S[lang].waLink));
     return;
   }
   btn.disabled = true; setStatus("saving");
@@ -1034,8 +1063,11 @@ $("d-btn").addEventListener("click", async () => {
     litCount++; renderLamps();
     try { await xdb.doc("diyas/" + uid).set({ t: Date.now() }); diyaKey = "dThanks"; }
     catch (e) { diyaKey = "dLocal"; }
+  } else if (FB) {
+    litCount++; renderLamps(); store.set("mft-diya", 1);
+    try { await fbAddDiya(); diyaKey = "dThanks"; } catch (e) { diyaKey = "dLocal"; }
   } else if (!LIVE) {
-    newest = -1; diyaKey = "dWave"; renderLamps();
+    newest = -1; diyaKey = "dWave"; store.set("mft-diya", 1); renderLamps();
     fw2.pop(4);
     for (let k = 1; k <= LAMPS; k++) setTimeout(() => { litCount = k; renderLamps(); }, k * 22);
     return;
@@ -1122,7 +1154,7 @@ const renderExtras = () => {
   $("wa").href = "https://wa.me/?text=" + encodeURIComponent(S[lang].wa + " " + shareUrl());
   $("snd").setAttribute("aria-label", S[lang].sound); $("snd").title = S[lang].sound;
   $("copy-msg").textContent = "";
-  if (!LIVE) { $("f-btn").textContent = S[lang].sendWa; $("tally").hidden = true; $("come-row").hidden = true; }
+  if (!LIVE && !FB) { $("f-btn").textContent = S[lang].sendWa; $("tally").hidden = true; $("come-row").hidden = true; }
 };
 
 (async () => {
@@ -1175,6 +1207,21 @@ const h = location.hash.slice(1);
 if (h === "hindi") start = "hi"; else if (h === "odia") start = "or"; else if (h === "english") start = "en";
 else { try { start = localStorage.getItem("mft-lang") || "en"; } catch (e) {} }
 setLang(start);
+
+/* GitHub site: load saved blessings and diyas */
+if (!LIVE) {
+  if (store.get("mft-diya", 0)) { myLit = true; if (!FB) { litCount = LAMPS; diyaKey = "dWave"; } }
+  if (FB) {
+    const pull = () => {
+      fbLoadWishes().then(w => { list = w; render(); }).catch(() => {});
+      fbCount("diyas").then(n => { litCount = Math.max(n, myLit ? 1 : 0); renderLamps(); }).catch(() => {});
+    };
+    pull(); setInterval(pull, 30000);
+  } else {
+    list = store.get("mft-wishes", []).filter(x => x && typeof x.msg === "string" && typeof x.name === "string");
+  }
+  render(); renderLamps();
+}
 
 (async () => {
   try {
